@@ -23,8 +23,8 @@ public class UsuarioDetailsService implements UserDetailsService {
 
         Usuario usuario = usuarioRepository.findByUsername(username)
                 .orElseThrow(() ->
-                    new UsernameNotFoundException("Usuario no encontrado: " + username)
-                );
+                        new UsernameNotFoundException(
+                                "Usuario no encontrado: " + username));
 
         String[] roles = usuario.getRoles()
                 .stream()

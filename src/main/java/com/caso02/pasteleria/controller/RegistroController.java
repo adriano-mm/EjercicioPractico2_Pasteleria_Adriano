@@ -22,7 +22,7 @@ public class RegistroController {
         this.registroService = registroService;
     }
 
-    @GetMapping("/nuevo")
+    @GetMapping({"", "/", "/nuevo"})
     public String nuevo(Model model) {
         model.addAttribute("usuario", new Usuario());
         return "registro/nuevo";
@@ -34,21 +34,46 @@ public class RegistroController {
             BindingResult bindingResult,
             Model model) {
 
+        if (usuario.getPassword() == null
+                || usuario.getPassword().isBlank()) {
+            bindingResult.rejectValue(
+                    "password",
+                    "NotBlank",
+                    "La contraseña es obligatoria.");
+        }
         if (bindingResult.hasErrors()) {
             return "registro/nuevo";
         }
         try {
             registroService.crearUsuario(usuario);
-            model.addAttribute("titulo", "Registro completado");
-            model.addAttribute("mensaje",
-                    "Te enviamos un correo electrónico con el enlace para activar tu cuenta.");
+
+            model.addAttribute(
+                    "titulo",
+                    "Registro completado");
+
+            model.addAttribute(
+                    "mensaje",
+                    "Se envió un correo con el enlace para activar tu cuenta.");
+
         } catch (IllegalArgumentException | IllegalStateException e) {
-            model.addAttribute("titulo", "No se pudo completar el registro");
-            model.addAttribute("mensaje", e.getMessage());
+
+            model.addAttribute(
+                    "titulo",
+                    "Error en el registro");
+
+            model.addAttribute(
+                    "mensaje",
+                    e.getMessage());
+
         } catch (MessagingException e) {
-            model.addAttribute("titulo", "Error al enviar el correo");
-            model.addAttribute("mensaje",
-                    "No se pudo enviar el correo de activación. Intenta nuevamente.");
+
+            model.addAttribute(
+                    "titulo",
+                    "Error al enviar el correo");
+
+            model.addAttribute(
+                    "mensaje",
+                    "No fue posible enviar el correo de activación. Intenta nuevamente.");
         }
         return "registro/salida";
     }
@@ -56,14 +81,24 @@ public class RegistroController {
     public String activar(
             @RequestParam("token") String token,
             Model model) {
-        boolean activado = registroService.activarUsuario(token);
-        model.addAttribute("titulo", "Activación de cuenta");
+
+        boolean activado =
+                registroService.activarUsuario(token);
+
+        model.addAttribute(
+                "titulo",
+                "Activación de cuenta");
+
         if (activado) {
-            model.addAttribute("mensaje",
+
+            model.addAttribute(
+                    "mensaje",
                     "Tu cuenta fue activada correctamente. Ya puedes iniciar sesión.");
         } else {
-            model.addAttribute("mensaje",
-                    "El enlace de activación no es válido o la cuenta ya fue activada.");
+
+            model.addAttribute(
+                    "mensaje",
+                    "El enlace no es válido o la cuenta ya fue activada.");
         }
         return "registro/salida";
     }

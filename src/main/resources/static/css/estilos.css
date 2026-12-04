@@ -158,3 +158,11 @@ a:hover {
     color: var(--rosa-oscuro);
     border-top: 1px solid var(--borde);
 }
+
+.salida-mensaje {
+    background-color: var(--rosa-fondo);
+    color: var(--rosa-oscuro);
+    border: 1px solid var(--rosa-suave);
+    border-radius: 10px;
+    padding: 20px;
+}

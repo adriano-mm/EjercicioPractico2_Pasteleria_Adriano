@@ -34,21 +34,20 @@ public class Usuario {
     @Column(name = "username", nullable = false, unique = true)
     private String username;
 
-    @NotBlank(message = "La contraseña es obligatoria.")
     @Column(name = "password", nullable = false)
     private String password;
 
     @NotBlank(message = "El nombre es obligatorio.")
-    @Column(name = "nombre")
+    @Column(name = "nombre", nullable = false)
     private String nombre;
 
     @NotBlank(message = "Los apellidos son obligatorios.")
-    @Column(name = "apellidos")
+    @Column(name = "apellidos", nullable = false)
     private String apellidos;
 
     @NotBlank(message = "El correo es obligatorio.")
     @Email(message = "Ingrese un correo electrónico válido.")
-    @Column(name = "correo", unique = true)
+    @Column(name = "correo", nullable = false, unique = true)
     private String correo;
 
     @Column(name = "activo")
@@ -64,5 +63,4 @@ public class Usuario {
         inverseJoinColumns = @JoinColumn(name = "id_rol")
     )
     private Set<Rol> roles = new HashSet<>();
-
 }

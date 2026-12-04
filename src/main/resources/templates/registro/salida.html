@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+    <head th:replace="~{general/fragmentos :: head}">
+        <title>Resultado del registro</title>
+    </head>
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+        <nav th:replace="~{general/fragmentos :: navbar}"></nav>
+        <main class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-md-7 col-lg-6">
+                    <div class="card shadow-sm">
+                        <div class="card-header text-center">
+                            <h3 th:text="${titulo}">
+                                Resultado del registro
+                            </h3>
+                        </div>
+                        <div class="card-body text-center p-4">
+                            <div class="alert salida-mensaje"
+                                 role="alert">
+                                <p class="mb-0"
+                                   th:text="${mensaje}">
+                                    Mensaje del sistema
+                                </p>
+                            </div>
+                            <div class="mt-4">
+                                <a th:href="@{/login}"
+                                   class="btn btn-primary">
+                                    Iniciar sesión
+                                </a>
+                                <a th:href="@{/}"
+                                   class="btn btn-secondary">
+                                    Ir al inicio
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>
