@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+<body>
+<section th:fragment="consultas" class="container py-4">
+    <h2 class="text-center mb-4">Consultas de Postres</h2>
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h5>Consulta derivada</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST"
+                          th:action="@{/consultas/postres/consultaDerivada}">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Seleccione una categoría
+                            </label>
+                            <select class="form-select"
+                                    name="idCategoria" required>
+                                <option value="" disabled
+                                        th:selected="${idCategoria == null}">
+                                    Seleccione...
+                                </option>
+                                <option th:each="c : ${categorias}"
+                                        th:value="${c.idCategoria}"
+                                        th:text="${c.nombre}"
+                                        th:selected="${idCategoria != null and idCategoria.equals(c.idCategoria)}">
+                                </option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            Consultar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5>Consulta JPQL</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST"
+                          th:action="@{/consultas/postres/consultaJPQL}">
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Precio mínimo
+                            </label>
+                            <input type="number"
+                                   class="form-control"
+                                   name="precioMinimo"
+                                   min="0"
+                                   step="0.01"
+                                   th:value="${precioMinimo}"
+                                   required/>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">
+                                Precio máximo
+                            </label>
+                            <input type="number"
+                                   class="form-control"
+                                   name="precioMaximo"
+                                   min="0"
+                                   step="0.01"
+                                   th:value="${precioMaximo}"
+                                   required/>
+                        </div>
+                        <button type="submit" class="btn btn-success">
+                            Consultar
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card mt-4" th:if="${postres != null}">
+        <div class="card-header bg-secondary text-white">
+            <h5>Resultados de la consulta</h5>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive" th:if="${!postres.empty}">
+                <table class="table table-striped table-hover">
+                    <thead>
+                        <tr>
+                            <th>Postre</th>
+                            <th>Precio</th>
+                            <th>Existencias</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="p : ${postres}">
+                            <td th:text="${p.nombre}"></td>
+                            <td th:text="${p.precio}"></td>
+                            <td th:text="${p.existencias}"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="text-center" th:if="${postres.empty}">
+                No se encontraron postres.
+            </div>
+        </div>
+    </div>
+</section>
+</body>
+</html>

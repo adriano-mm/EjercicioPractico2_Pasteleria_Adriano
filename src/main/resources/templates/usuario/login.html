@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Iniciar sesión | Dulce Antojo</title>
+    <link rel="stylesheet"
+          th:href="@{/webjars/bootstrap/css/bootstrap.min.css}">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow">
+                    <div class="card-body p-4">
+                        <h2 class="text-center mb-4">
+                            Iniciar sesión
+                        </h2>
+                        <div th:if="${param.error}"
+                             class="alert alert-danger">
+                            Usuario o contraseña incorrectos.
+                        </div>
+                        <div th:if="${param.logout}"
+                             class="alert alert-success">
+                            Has cerrado sesión correctamente.
+                        </div>
+                        <form th:action="@{/login}" method="post">
+                            <div class="mb-3">
+                                <label for="username"
+                                       class="form-label">
+                                    Nombre de usuario
+                                </label>
+                                <input type="text"
+                                       class="form-control"
+                                       id="username"
+                                       name="username"
+                                       required
+                                       autofocus>
+                            </div>
+                            <div class="mb-3">
+                                <label for="password"
+                                       class="form-label">
+                                    Contraseña
+                                </label>
+                                <input type="password"
+                                       class="form-control"
+                                       id="password"
+                                       name="password"
+                                       required>
+                            </div>
+                            <button type="submit"
+                                    class="btn btn-primary w-100">
+                                Ingresar
+                            </button>
+                        </form>
+                        <div class="text-center mt-3">
+                            <a th:href="@{/}">
+                                Regresar al inicio
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
+    </script>
+</body>
+</html>

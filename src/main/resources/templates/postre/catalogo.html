@@ -1,0 +1,64 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org">
+
+    <head th:replace="~{general/fragmentos :: head}">
+        <title>Catálogo de postres</title>
+    </head>
+
+    <body>
+        <header th:replace="~{general/fragmentos :: header}"></header>
+        <nav th:replace="~{general/fragmentos :: navbar}"></nav>
+        <main class="container mt-4">
+            <h2 class="text-center mb-4">
+                Nuestro catálogo de postres
+            </h2>
+            <div class="row g-4">
+                <div class="col-md-4"
+                     th:each="postre : ${postres}">
+                    <div class="card h-100 shadow-sm">
+                        <div class="card-body">
+                            <h5 class="card-title"
+                                th:text="${postre.nombre}">
+                            </h5>
+                            <p class="card-text"
+                               th:text="${postre.descripcion}">
+                            </p>
+                            <p>
+                                <strong>Categoría:</strong>
+                                <span th:text="${postre.categoriaPostre.nombre}">
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Precio:</strong>
+                                ₡<span th:text="${#numbers.formatDecimal(postre.precio, 1, 2)}">
+                                </span>
+                            </p>
+                            <p>
+                                <strong>Existencias:</strong>
+                                <span th:text="${postre.existencias}">
+                                </span>
+                            </p>
+                            <span th:if="${postre.existencias > 0}"
+                                  class="badge bg-success">
+                                Disponible
+                            </span>
+                            <span th:if="${postre.existencias == 0}"
+                                  class="badge bg-danger">
+                                Agotado
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12"
+                     th:if="${#lists.isEmpty(postres)}">
+                    <div class="alert alert-info text-center">
+                        Actualmente no hay postres disponibles.
+                    </div>
+                </div>
+            </div>
+        </main>
+        <footer th:replace="~{general/fragmentos :: footer}"></footer>
+    </body>
+</html>

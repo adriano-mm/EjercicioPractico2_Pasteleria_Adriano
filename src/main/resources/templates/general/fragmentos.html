@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+    <head th:fragment="head">
+        <title>[[#{aplicacion.titulo}]]</title>
+        <meta charset="UTF-8"/>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+        <link th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"
+              rel="stylesheet"/>
+        <link th:href="@{/css/estilos.css}"
+              rel="stylesheet"/>
+    </head>
+    <body>
+        <header th:fragment="header"
+                class="encabezado py-3">
+            <div class="container text-center">
+                <h1 class="mb-1">[[#{aplicacion.titulo}]]</h1>
+                <p class="mb-0">[[#{plantilla.eslogan}]]</p>
+            </div>
+        </header>
+        <nav th:fragment="navbar"
+             class="navbar navbar-expand-lg navbar-light navbar-pastel">
+            <div class="container">
+                <a class="navbar-brand" th:href="@{/}">
+                    [[#{plantilla.inicio}]]
+                </a>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarPrincipal">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse"
+                     id="navbarPrincipal">
+                    <ul class="navbar-nav me-auto">
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               th:href="@{/postres/catalogo}">
+                                Catálogo de postres
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link"
+                               th:href="@{/consultas/postres}">
+                                [[#{plantilla.consultas}]]
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link"
+                               th:href="@{/categorias/listado}">
+                                [[#{plantilla.categorias}]]
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link"
+                               th:href="@{/postres/listado}">
+                                [[#{plantilla.postres}]]
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link"
+                               th:href="@{/usuarios/listado}">
+                                Usuarios
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link"
+                               th:href="@{/parametros/listado}">
+                                Parámetros
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="hasRole('ADMIN')">
+                            <a class="nav-link"
+                               th:href="@{/consultas/reporte}">
+                                Reporte de ventas
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="hasRole('CLIENTE')">
+                            <a class="nav-link"
+                               th:href="@{/carrito/listado}">
+                                Carrito
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="hasRole('CLIENTE')">
+                            <a class="nav-link"
+                               th:href="@{/pedidos/mis-pedidos}">
+                                Mis pedidos
+                            </a>
+                        </li>
+                    </ul>
+                    <ul class="navbar-nav">
+                        <li class="nav-item"
+                            sec:authorize="isAnonymous()">
+                            <a class="nav-link"
+                               th:href="@{/login}">
+                                Iniciar sesión
+                            </a>
+                        </li>
+                        <li class="nav-item"
+                            sec:authorize="isAnonymous()">
+                            <a class="nav-link"
+                               th:href="@{/registro/nuevo}">
+                                Registrarse
+                            </a>
+                        </li>
+                        <li class="nav-item d-flex align-items-center"
+                            sec:authorize="isAuthenticated()">
+                            <span class="navbar-text me-3"
+                                  sec:authentication="name">
+                            </span>
+                            <form th:action="@{/logout}" method="post">
+                                <button type="submit"
+                                        class="btn btn-outline-dark btn-sm">
+                                    Cerrar sesión
+                                </button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <footer th:fragment="footer"
+                class="pie-pagina text-center py-3 mt-5">
+            <div class="container">
+                <p class="mb-0">
+                    [[#{plantilla.footer}]]
+                </p>
+            </div>
+            <script th:src="@{/webjars/bootstrap/js/bootstrap.bundle.min.js}">
+            </script>
+        </footer>
+    </body>
+</html>
